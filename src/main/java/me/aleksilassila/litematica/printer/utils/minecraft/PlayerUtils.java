@@ -15,6 +15,8 @@ import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 //#endif
 import net.minecraft.world.entity.player.Abilities;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
@@ -35,6 +37,20 @@ public class PlayerUtils {
 
     public static Abilities getAbilities(LocalPlayer playerEntity) {
         return playerEntity.getAbilities();
+    }
+
+    /** Swaps a slot of the player's own inventory menu with the offhand. */
+    public static void swapWithOffhand(Player player, int menuSlot) {
+        int containerId = player.inventoryMenu.containerId;
+        //#if MC >= 11600
+        client.gameMode.handleContainerInput(containerId, menuSlot, 40, ContainerInput.SWAP, player);
+        //#else
+        //$$ // Before 1.16 the swap button can only be a hotbar slot, so go through the selected one, which ends up unchanged.
+        //$$ int hotbarSlot = player.inventory.selected;
+        //$$ client.gameMode.handleInventoryMouseClick(containerId, menuSlot, hotbarSlot, ClickType.SWAP, player);
+        //$$ client.gameMode.handleInventoryMouseClick(containerId, 45, hotbarSlot, ClickType.SWAP, player);
+        //$$ client.gameMode.handleInventoryMouseClick(containerId, menuSlot, hotbarSlot, ClickType.SWAP, player);
+        //#endif
     }
 
     public static double getPlayerBlockInteractionRange(double defaultRange) {

@@ -272,13 +272,7 @@ public class InventoryUtils {
         if (client.gameMode == null) {
             return false;
         }
-        client.gameMode.handleContainerInput(
-                player.inventoryMenu.containerId,
-                sourceSlot,
-                OFFHAND_SLOT_INDEX,
-                ContainerInput.SWAP,
-                player
-        );
+        PlayerUtils.swapWithOffhand(player, sourceSlot);
 
         return true;
     }
